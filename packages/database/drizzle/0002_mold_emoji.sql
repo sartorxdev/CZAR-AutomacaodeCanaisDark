@@ -1,0 +1,1 @@
+ALTER TABLE `molds` ADD `emoji` text DEFAULT '🎬' NOT NULL;

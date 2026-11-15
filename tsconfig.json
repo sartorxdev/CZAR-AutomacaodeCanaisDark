@@ -1,0 +1,77 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": false,
+    "noFallthroughCasesInSwitch": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "allowImportingTsExtensions": false,
+    "noEmit": true,
+    "types": [
+      "node"
+    ],
+    "paths": {
+      "@czar/shared": [
+        "./packages/shared/src/index.ts"
+      ],
+      "@czar/shared/channels": [
+        "./packages/shared/src/channels.ts"
+      ],
+      "@czar/database": [
+        "./packages/database/src/index.ts"
+      ],
+      "@czar/providers": [
+        "./packages/providers/src/index.ts"
+      ],
+      "@czar/ai-engine": [
+        "./packages/ai-engine/src/index.ts"
+      ],
+      "@czar/video-engine": [
+        "./packages/video-engine/src/index.ts"
+      ],
+      "@czar/audio-engine": [
+        "./packages/audio-engine/src/index.ts"
+      ],
+      "@czar/thumbnail-engine": [
+        "./packages/thumbnail-engine/src/index.ts"
+      ],
+      "@czar/youtube-integration": [
+        "./packages/youtube-integration/src/index.ts"
+      ],
+      "@czar/research-engine": [
+        "./packages/research-engine/src/index.ts"
+      ],
+      "@czar/mold-engine": [
+        "./packages/mold-engine/src/index.ts"
+      ],
+      "@czar/production-orchestrator": [
+        "./packages/production-orchestrator/src/index.ts"
+      ],
+      "@renderer/*": [
+        "./apps/desktop/renderer/*"
+      ]
+    }
+  },
+  "include": [
+    "apps",
+    "packages",
+    "tests",
+    "*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "out",
+    "dist"
+  ]
+}

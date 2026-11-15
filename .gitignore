@@ -1,0 +1,21 @@
+node_modules/
+out/
+release/
+dist/
+.DS_Store
+*.log
+.npm-cache/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+
+/build/icon.iconset/
+/build/icon-256.png
+
+# Configurações e skills locais de agentes de desenvolvimento (não necessárias ao app)
+/.agents/
+/.claude/
+/AGENTS.md
+/skills-lock.json

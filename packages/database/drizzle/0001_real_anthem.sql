@@ -1,0 +1,1 @@
+ALTER TABLE `productions` ADD `preview_path` text;

@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --color-czar-bg: #070707;
+  --color-czar-surface: #0d0d0d;
+  --color-czar-elevated: #171717;
+  --color-czar-border: #252525;
+  --color-czar-hover: #1b1b1b;
+  --color-czar-text: #f5f5f5;
+  --color-czar-muted: #929292;
+  --color-czar-faint: #626262;
+  --color-czar-danger: #e5484d;
+  --color-czar-ok: #46a758;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", "Segoe UI", Inter, Roboto, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--color-czar-bg);
+  color: var(--color-czar-text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  overflow: hidden;
+}
+input, textarea, [data-selectable] { user-select: text; }
+.drag { -webkit-app-region: drag; }
+.no-drag { -webkit-app-region: no-drag; }
+
+@layer base {
+  button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+  button { transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, opacity 150ms ease, transform 150ms ease; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid rgba(255,255,255,.55);
+    outline-offset: 2px;
+  }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+  select, textarea {
+    border-radius: 9px;
+    color: var(--color-czar-text);
+    background-color: #090909;
+    border-color: #292929;
+    min-height: 36px;
+  }
+  input::placeholder, textarea::placeholder { color: #626262; }
+  select { color-scheme: dark; }
+  textarea { line-height: 1.65; }
+  button:disabled { cursor: not-allowed; }
+}
+
+.czar-app {
+  background-image: radial-gradient(ellipse at 85% 0%, rgba(255,255,255,.025), transparent 38%);
+}
+.czar-sidebar {
+  background: linear-gradient(180deg, #0c0c0c 0%, #090909 100%);
+}
+.czar-nav-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 0 3px 3px 0;
+  background: transparent;
+}
+.czar-nav-item.is-active::before { background: #f5f5f5; }
+.czar-topbar { background: rgba(8,8,8,.88); }
+.czar-content {
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.018), transparent 46%);
+}
+.czar-page-header { min-height: 78px; }
+.czar-card {
+  box-shadow: 0 8px 28px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.012);
+}
+.czar-card-heading h2 { line-height: 1.35; }
+.czar-page-icon { box-shadow: 0 8px 24px rgba(0,0,0,.22); }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #292929; border-radius: 8px; border: 2px solid var(--color-czar-bg); }
+::-webkit-scrollbar-thumb:hover { background: #3a3a3a; }
+@keyframes czar-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.czar-enter { animation: czar-fade 180ms ease-out; }
+
+.channel-picker {
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(255,255,255,.035), transparent 48%),
+    linear-gradient(180deg,#090909 0%,#050505 100%);
+}
+.channel-picker-glow {
+  background:
+    radial-gradient(ellipse at 50% 12%,rgba(255,255,255,.055),transparent 42%),
+    radial-gradient(ellipse at 10% 85%,rgba(255,255,255,.025),transparent 35%);
+  animation: channel-glow 9s ease-in-out infinite alternate;
+}
+.channel-profile { animation: channel-profile-in .65s cubic-bezier(.2,.8,.2,1) both; }
+.channel-profile-main img { transition: transform .55s cubic-bezier(.2,.8,.2,1); }
+.channel-profile:hover .channel-profile-main img { transform: scale(1.08); }
+@keyframes channel-profile-in {
+  from { opacity:0; transform:translateY(18px) scale(.94); filter:blur(4px); }
+  to { opacity:1; transform:translateY(0) scale(1); filter:blur(0); }
+}
+@keyframes channel-glow {
+  from { opacity:.55; transform:scale(1); }
+  to { opacity:1; transform:scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .channel-profile,.channel-picker-glow { animation:none !important; }
+  .channel-profile-main,.channel-profile-main img { transition:none !important; }
+}
