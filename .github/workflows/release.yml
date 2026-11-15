@@ -46,7 +46,7 @@ jobs:
 
   macos:
     name: macOS Apple Silicon package
-    runs-on: macos-14
+    runs-on: macos-15
     env:
       CZAR_GOOGLE_CLIENT_ID: ${{ secrets.CZAR_GOOGLE_CLIENT_ID }}
       CZAR_GOOGLE_CLIENT_SECRET: ${{ secrets.CZAR_GOOGLE_CLIENT_SECRET }}
