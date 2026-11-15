@@ -27,7 +27,7 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run smoke
-      - run: npx electron-builder --win nsis --x64
+      - run: npx electron-builder --win nsis --x64 --publish never
       - name: Verify Windows installer and create checksum
         shell: pwsh
         run: |
@@ -62,7 +62,7 @@ jobs:
       - run: npm run build
       - run: npm run smoke
       - run: npm run icons:build
-      - run: npx electron-builder --mac dmg zip --arm64
+      - run: npx electron-builder --mac dmg zip --arm64 --publish never
       - name: Verify packages and create checksums
         run: |
           hdiutil verify release/*.dmg
